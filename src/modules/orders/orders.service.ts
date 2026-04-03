@@ -41,6 +41,7 @@ export class OrdersService {
       userId: dto.userId,
       idempotencyKey: dto.idempotencyKey,
       status: 'pending',
+      fcmToken: dto.fcmToken,
     });
 
     // Process items
@@ -82,6 +83,7 @@ export class OrdersService {
 
     const saved = await this.orderRepo.save(order);
     this.logger.log(`Order created: ${saved.id}`);
+    console.log('fcmToken', saved.fcmToken);
 
     // Send notification
     await this.notificationsService.sendPush(

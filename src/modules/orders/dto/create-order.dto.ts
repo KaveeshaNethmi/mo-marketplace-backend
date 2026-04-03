@@ -4,6 +4,7 @@ import {
   IsString,
   IsUUID,
   IsNumber,
+  IsOptional,
 } from 'class-validator';
 
 export class OrderItemDto {
@@ -24,4 +25,8 @@ export class CreateOrderDto {
 
   @IsArray()
   items: OrderItemDto[];
+
+  @IsOptional()
+  @IsString()
+  fcmToken?: string;
 }
