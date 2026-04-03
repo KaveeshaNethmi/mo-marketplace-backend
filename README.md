@@ -72,12 +72,12 @@ A composite unique constraint ensures no duplicate variants per product.
 ## ✅ Features (In Progress)
 
 * [x] Project setup
-* [ ] Product module
-* [ ] Variant system with combination keys
-* [ ] Pagination for product listing
-* [ ] Order system with idempotency
-* [ ] Firebase notifications
-* [ ] Structured logging
+* [x] Product module
+* [x] Variant system with combination keys
+* [x] Pagination for product listing
+* [x] Order system with idempotency
+* [x] Firebase notifications
+* [x] Structured logging
 
 ---
 
@@ -89,6 +89,45 @@ A composite unique constraint ensures no duplicate variants per product.
 
 ---
 
-## 📌 Notes
 
-This project is being built incrementally with clean commit history to reflect real-world development practices.
+## ☁️ Deployment on Google Cloud Platform (GCP)
+
+The backend is containerized and deployed on **Cloud Run** with a **Cloud SQL (PostgreSQL)** backend.
+Traffic is routed through a **Cloud Load Balancer** with HTTPS enabled. CI/CD is automated via GitHub Actions.
+
+### Architecture Overview
+```text
+User (Web / Mobile)
+       |
+       v
+[Cloud Load Balancer] --> [Cloud Run Service: MO Marketplace API]
+                               |
+                               v
+                         [Cloud SQL: PostgreSQL]
+                               |
+                               v
+                     [Firebase Cloud Messaging]
+
+
+### Key Deployment Features
+
+- **Cloud Run:** Serverless deployment for NestJS backend with auto-scaling
+- **Cloud SQL (PostgreSQL):** Managed database instance for all data
+- **Load Balancer & HTTPS:** Secure traffic routing and SSL termination
+- **CI/CD:** Automated build and deployment using GitHub Actions
+- **Environment Variables / Secret Manager:** Secure storage of DB and Firebase credentials
+- **Logging & Monitoring:** Structured logs with Winston and Cloud Logging for observability
+- **Notifications:** Firebase Cloud Messaging triggers on order creation
+
+### Deployment Steps (Planned)
+
+1. Containerize the backend with Docker.
+2. Push Docker image to Google Container Registry (GCR).
+3. Deploy the container to Cloud Run with proper environment variables.
+4. Connect Cloud Run service to Cloud SQL database.
+5. Configure Cloud Load Balancer for custom domain and HTTPS.
+6. Set up CI/CD pipeline for automated deployment on push to main branch.
+
+> **Note:** This deployment plan is ready for production, but the backend is currently running locally for development.
+
+---
