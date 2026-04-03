@@ -1,3 +1,4 @@
+import { Product } from 'src/modules/products/entities/product.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -6,7 +7,6 @@ import {
   Unique,
   CreateDateColumn,
 } from 'typeorm';
-import { Product } from '../../products/entities/product.entity';
 
 @Entity('product_variants')
 @Unique(['product', 'combination_key'])

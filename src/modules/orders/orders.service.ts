@@ -5,6 +5,7 @@ import { Order } from './entities/order.entity';
 import { OrderItem } from './entities/order-item.entity';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { ProductVariant } from '../variants/entities/variant.entity';
+import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Injectable()
 export class OrdersService {
@@ -15,6 +16,7 @@ export class OrdersService {
     @InjectRepository(OrderItem) private orderItemRepo: Repository<OrderItem>,
     @InjectRepository(ProductVariant)
     private variantRepo: Repository<ProductVariant>,
+    private notificationsService: NotificationsService,
   ) {}
 
   async create(dto: CreateOrderDto): Promise<Order> {
@@ -80,6 +82,14 @@ export class OrdersService {
 
     const saved = await this.orderRepo.save(order);
     this.logger.log(`Order created: ${saved.id}`);
+
+    // Send notification
+    await this.notificationsService.sendPush(
+      saved.fcmToken,
+      'Order Created',
+      `Your order ${saved.id} has been placed successfully`,
+    );
+
     return saved;
   }
 }
