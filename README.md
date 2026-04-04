@@ -53,6 +53,20 @@ npm run start:dev
 ---
 
 ## 🧠 Database Design
+---
+
+## 🗺️ ER Diagram
+
+The database structure and relationships can be viewed here:
+
+👉 [View ER Diagram](https://drive.google.com/file/d/1RNM09tid-7FvS2PpT8iOYCraGOU6Lmiy/view?usp=sharing)
+
+This diagram illustrates:
+- Product and Variant relationships
+- Order structure
+- Constraints such as unique combination keys and idempotency handling
+
+---
 
 ### Products
 
@@ -78,6 +92,19 @@ A composite unique constraint ensures no duplicate variants per product.
 * [x] Order system with idempotency
 * [x] Firebase notifications
 * [x] Structured logging
+
+---
+
+## 🔔 Notification Testing
+
+A simple HTML test page was created to simulate a client application and verify Firebase Cloud Messaging (FCM) integration.
+
+This allows:
+- Sending test push notifications
+- Validating end-to-end notification flow
+- Debugging Firebase integration during development
+
+> Note: This is a lightweight testing utility and not part of the production system.
 
 ---
 
